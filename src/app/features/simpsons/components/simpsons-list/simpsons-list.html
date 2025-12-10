@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>Personajes de Los Simpsons</h1>
+
+  <!-- Mensaje de carga -->
+  <div *ngIf="loading" class="loading">
+    Cargando personajes...
+  </div>
+
+  <!-- Lista de personajes -->
+  <div class="characters" *ngIf="!loading">
+    <div 
+      class="card" 
+      *ngFor="let character of characters"
+      (click)="verDetalle(character.id)"
+    >
+      <!-- Imagen -->
+      <img [src]="character.portrait_path" alt="{{ character.name }}" />
+
+
+      <!-- Nombre -->
+      <h3>{{ character.name }}</h3>
+
+    </div>
+  </div>
+</div>

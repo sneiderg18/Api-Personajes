@@ -1,0 +1,14 @@
+<h2>Dragon Ball Characters</h2>
+
+<ul *ngIf="!loading && characters.length > 0; else loadingTpl">
+  <li *ngFor="let character of characters">
+    <a [routerLink]="['/db', character.id]">
+      {{ character.name }}
+      <img [src]="character.imageUrl" alt="{{ character.name }}" width="50" />
+    </a>
+  </li>
+</ul>
+
+<ng-template #loadingTpl>
+  <p>Cargando personajes...</p>
+</ng-template>

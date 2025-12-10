@@ -1,0 +1,19 @@
+<div *ngIf="!loading && character; else loadingTpl">
+  <h2>{{ character.name }}</h2>
+  <img [src]="character.imageUrl" alt="{{ character.name }}" width="200" />
+
+  <p><strong>Race:</strong> {{ character.race }}</p>
+  <p><strong>Gender:</strong> {{ character.gender }}</p>
+  <p><strong>Affiliation:</strong> {{ character.affiliation }}</p>
+  <p><strong>Ki:</strong> {{ character.ki }} | <strong>Max Ki:</strong> {{ character.maxKi }}</p>
+  <p><strong>Description:</strong></p>
+  <p>{{ character.description }}</p>
+
+  <p *ngIf="character.deletedAt"><strong>Estado:</strong> Inactivo</p>
+
+  <a routerLink="/db">← Volver a la lista</a>
+</div>
+
+<ng-template #loadingTpl>
+  <p>Cargando personaje...</p>
+</ng-template>

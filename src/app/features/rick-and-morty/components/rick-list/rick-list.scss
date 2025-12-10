@@ -1,0 +1,51 @@
+.character-list-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background-color: rgb(229, 229, 229);
+    border-radius: 50px;
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 40px 40px 40px;
+    margin: 10px;
+    transition: background-color 0.3s;
+}
+
+.card:hover {
+    background-color: rgb(212, 212, 212);
+    cursor: pointer;
+}
+
+.card img {
+    width: 300px;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    object-fit: cover; /* para que la imagen no se distorsione */
+}
+
+.card .info {
+    display: flex;
+    margin-top: 8px;
+    align-items: center;
+}
+
+.card .info .separado {
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.card .info h3 {
+    padding: 0;
+    margin: 0;
+}
+
+.card h3 {
+    margin: 8px 0 0 0;
+    padding: 0;
+    text-align: center;
+}

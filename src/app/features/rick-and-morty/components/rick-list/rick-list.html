@@ -1,0 +1,18 @@
+<div class="character-list-container">
+  <div
+    class="card"
+    *ngFor="let character of characters; trackBy: trackById"
+    (click)="navigateToDetail(character.id)"
+  >
+    <img src="{{character.image}}" alt="character.name" />
+    <h3>{{ character.name }}</h3>
+
+    <div class="info">
+      <h3>{{ character.species }}</h3>
+      <h3 class="separado">|</h3>
+      <h3>{{ character.status }}</h3>
+    </div>
+
+    <h3>{{ character.gender }}</h3>
+  </div>
+</div>
