@@ -1,40 +1,84 @@
+/* Fondo general */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #fff176, #a5d6a7 25%, #fdd835 75%); /* amarillo + verde pasto */
+  color: #333;
+}
+
+/* Contenedor principal */
 .container {
-  padding: 20px;
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
   text-align: center;
 }
 
+/* Título */
+.container h1 {
+  font-size: 3rem;
+  color: #fbc02d; /* amarillo piel */
+  text-shadow: 2px 2px #0d47a1; /* sombra azul */
+  margin-bottom: 2rem;
+}
+
+/* Mensaje de carga */
 .loading {
-  font-size: 20px;
+  font-size: 1.5rem;
+  color: #fbc02d;
+  text-shadow: 1px 1px #0d47a1;
+  margin: 2rem 0;
   font-weight: bold;
 }
 
+/* Contenedor de las cards */
 .characters {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  justify-items: center;
 }
 
+/* Card individual estilo rosquilla */
 .card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 10px;
+  background: radial-gradient(circle at top left, #fff176 70%, #0d47a1 30%); /* amarillo + toque naranja/rojo */
+  border: 4px solid #000; /* contorno negro */
+  border-radius: 50%; /* forma redonda tipo rosquilla */
+  box-shadow: 0 0 10px #fff176, 0 0 15px #ff8f00, 0 0 20px #0d47a1; /* zaul/efecto extra de profundidad */
+  padding: 1rem;
+  text-align: center;
   cursor: pointer;
-  transition: 0.3s ease;
-  border: 1px solid #ddd;
+  transition: transform 0.3s, box-shadow 0.3s;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
+/* Hover divertido */
 .card:hover {
-  transform: scale(1.05);
+  transform: scale(1.1) rotate(-5deg);
+  box-shadow: 0 0 15px #fff176, 0 0 25px #ff8f00, 0 0 40px #0d47a1;
 }
 
+/* Imagen de personaje */
 .card img {
-  width: 100%;
-  border-radius: 10px;
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%; /* redondo */
+  border: 2px solid #000; /* contorno negro */
+  margin-bottom: 0.5rem;
 }
 
-h3 {
-  margin-top: 10px;
-  font-size: 18px;
+/* Nombre del personaje */
+.card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #d84315; /* rojo/naranja ropa */
+  text-shadow: 1px 1px #fff; /* blancos ojos/dientes */
   font-weight: bold;
 }

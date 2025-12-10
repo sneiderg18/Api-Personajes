@@ -1,25 +1,93 @@
+/* Fondo general del detalle */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #fff176, #a5d6a7 25%, #fdd835 75%); /* amarillo + verde pasto */
+  color: #333;
+}
+
+/* Contenedor principal */
 .container {
-  padding: 20px;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
   text-align: center;
 }
 
+/* Mensaje de carga */
 .loading {
-  font-size: 20px;
+  font-size: 1.5rem;
+  color: #fbc02d; /* amarillo piel */
+  text-shadow: 1px 1px #0d47a1; /* sombra azul */
+  margin: 2rem 0;
   font-weight: bold;
 }
 
-.detail {
-  max-width: 400px;
-  margin: 0 auto;
+/* Mensaje de error */
+.error {
+  font-size: 1.3rem;
+  color: #d84315; /* rojo/naranja */
+  font-weight: bold;
+  margin: 2rem 0;
+  text-shadow: 1px 1px #fff;
 }
 
-.avatar {
-  width: 80%;
-  border-radius: 10px;
+/* Detalle del personaje */
+.character-detail {
+  background: radial-gradient(circle at top left, #fff176 70%, #81d4fa 30%); /* amarillo con toque azul */
+  border: 4px solid #000; /* contorno negro */
+  border-radius: 20px;
+  box-shadow: 0 0 10px #fff176, 0 0 15px #ff8f00, 0 0 20px #0d47a1; /* efecto “zaul” */
+  padding: 2rem;
+  margin-top: 2rem;
+  text-align: center;
 }
 
-.quote {
-  font-style: italic;
-  font-size: 18px;
-  margin: 10px 0;
+/* Nombre del personaje */
+.character-detail h1 {
+  font-size: 2.5rem;
+  color: #fbc02d; /* amarillo piel */
+  text-shadow: 2px 2px #0d47a1;
+  margin-bottom: 1.5rem;
+}
+
+/* Imagen del personaje */
+.character-detail img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%; /* redonda como la card */
+  border: 3px solid #000; /* contorno negro */
+  margin-bottom: 1rem;
+}
+
+/* Información del personaje */
+.character-detail p {
+  font-size: 1.1rem;
+  color: #0d47a1; /* azul brillante para los textos importantes */
+  margin: 0.5rem 0;
+  font-weight: bold;
+  text-shadow: 1px 1px #fff176; /* sombra amarilla */
+}
+
+/* Frases famosas */
+.character-detail h3 {
+  margin-top: 1.5rem;
+  font-size: 1.3rem;
+  color: #d84315; /* rojo/naranja */
+  text-shadow: 1px 1px #fff;
+}
+
+.character-detail ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+.character-detail li {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #0d47a1; /* azul brillante */
+  text-shadow: 1px 1px #fff176;
 }

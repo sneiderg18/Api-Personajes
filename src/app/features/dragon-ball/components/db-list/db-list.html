@@ -1,14 +1,19 @@
-<h2>Dragon Ball Characters</h2>
+<h2 class="page-title">Dragon Ball Characters</h2>
 
-<ul *ngIf="!loading && characters.length > 0; else loadingTpl">
-  <li *ngFor="let character of characters">
-    <a [routerLink]="['/db', character.id]">
-      {{ character.name }}
-      <img [src]="character.imageUrl" alt="{{ character.name }}" width="50" />
+<div *ngIf="!loading && characters.length > 0; else loadingTpl" class="character-list">
+  <div *ngFor="let character of characters" class="character-card">
+    <a [routerLink]="['/db', character.id]" class="character-link">
+      
+      <!-- Contenedor para la imagen -->
+      <div class="character-image-wrapper">
+        <img [src]="character.imageUrl" alt="{{ character.name }}" />
+      </div>
+      
+      <h3 class="character-name">{{ character.name }}</h3>
     </a>
-  </li>
-</ul>
+  </div>
+</div>
 
 <ng-template #loadingTpl>
-  <p>Cargando personajes...</p>
+  <p class="loading-text">Cargando personajes...</p>
 </ng-template>

@@ -1,0 +1,91 @@
+/* Contenedor principal */
+.character-detail-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: linear-gradient(145deg, #ffcc00, #ff6600);
+  border: 2px solid #fff200;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #ffcc00, 0 0 40px #ff3300;
+  padding: 1.5rem;
+  color: #fff;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+}
+
+/* Nombre del personaje */
+.character-detail-name {
+  text-align: center;
+  color: #ffcc00;
+  text-shadow: 3px 3px 8px #ff0000;
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+}
+
+/* Contenedor de la imagen */
+.character-detail-image-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* Imagen del personaje */
+.character-detail-image {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid #fff200;
+  box-shadow: 0 0 10px #ffcc00, 0 0 20px #ff3300;
+}
+
+/* Contenedor de información */
+.character-detail-info {
+  margin-top: 1rem;
+}
+
+/* Cada línea de detalle */
+.detail-item {
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+  color: #fff200;
+  text-shadow: 1px 1px 3px #ff0000;
+}
+
+/* Descripción larga */
+.detail-description {
+  font-size: 1rem;
+  margin: 0.5rem 0 1rem 0;
+  color: #ffffff;
+  line-height: 1.5;
+  text-shadow: 1px 1px 2px #ff0000;
+}
+
+/* Botón estilo Dragon Ball */
+.btn-dragon {
+  display: inline-block;
+  background: #ffcc00;
+  color: #000;
+  border: 2px solid #ff3300;
+  border-radius: 10px;
+  padding: 0.7rem 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  margin: 1rem auto 0 auto;
+}
+
+.btn-dragon:hover {
+  background: #ff6600;
+  color: #fff;
+  box-shadow: 0 0 15px #ffcc00, 0 0 30px #ff3300;
+}
+
+/* Texto de carga */
+.loading-text {
+  text-align: center;
+  color: #ffcc00;
+  text-shadow: 2px 2px 5px #ff0000;
+  margin: 2rem 0;
+  font-weight: bold;
+}
