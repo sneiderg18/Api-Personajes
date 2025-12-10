@@ -1,27 +1,32 @@
 <div class="detail-container" *ngIf="!loading && character; else loadingTpl">
 
-  <button class="back-btn" (click)="goBack()">⬅ Volver</button>
+  <button class="back-btn btn-dragon" (click)="goBack()">⬅ Volver</button>
 
   <div class="card">
 
-    <img [src]="character.image" class="character-img" alt="{{ character.name }}">
+    <div class="character-img-wrapper">
+      <img [src]="character.image" class="character-img" alt="{{ character.name }}">
+    </div>
 
-    <h2>{{ character.name }}</h2>
+    <h2 class="character-detail-name">{{ character.name }}</h2>
 
-    <p><strong>Raza:</strong> {{ character.race }}</p>
-    <p><strong>Género:</strong> {{ character.gender }}</p>
-    <p><strong>Ki:</strong> {{ character.ki }}</p>
-    <p><strong>Max Ki:</strong> {{ character.maxKi }}</p>
+    <div class="character-detail-info">
+      <p class="detail-item"><strong>Raza:</strong> {{ character.race }}</p>
+      <p class="detail-item"><strong>Género:</strong> {{ character.gender }}</p>
+      <p class="detail-item"><strong>Ki:</strong> {{ character.ki }}</p>
+      <p class="detail-item"><strong>Max Ki:</strong> {{ character.maxKi }}</p>
+      <p class="detail-item"><strong>Origen:</strong> {{ character.originPlanet?.name }}</p>
 
-    <p><strong>Origen:</strong> {{ character.originPlanet?.name }}</p>
-
-    <p><strong>Descripción:</strong></p>
-    <p>{{ character.description }}</p>
+      <p class="detail-item"><strong>Descripción:</strong></p>
+      <p class="detail-description">{{ character.description }}</p>
+    </div>
 
     <h3>Transformaciones</h3>
     <div class="transformations">
       <div *ngFor="let t of character.transformations" class="trans-card">
-        <img [src]="t.image" alt="{{ t.name }}">
+        <div class="trans-img-wrapper">
+          <img [src]="t.image" alt="{{ t.name }}" class="trans-img">
+        </div>
         <p>{{ t.name }}</p>
         <small>Ki: {{ t.ki }}</small>
       </div>
@@ -32,5 +37,5 @@
 </div>
 
 <ng-template #loadingTpl>
-  <p class="loading">Cargando personaje...</p>
+  <p class="loading-text">Cargando personaje...</p>
 </ng-template>
