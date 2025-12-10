@@ -1,54 +1,71 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RouterModule, ActivatedRoute } from '@angular/router';
 import { DragonBallService } from '../../services/dragon-ball';
-import { DragonBallCharacter } from '../../Models/dbmodel';
 
 @Component({
   selector: 'app-db-detail',
-  templateUrl: './db-detail.html',
-  styleUrls: ['./db-detail.scss'],
   standalone: true,
-  imports: [CommonModule, RouterModule],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CommonModule],
+  templateUrl: './db-detail.html',
+  styleUrls: ['./db-detail.scss']
 })
-export class DbDetail implements OnInit {
-  character!: DragonBallCharacter;
-  loading = true;
+export class DbDetailComponent implements OnInit {
+
+  character: any = null;
+  loading: boolean = true;
+  error: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
     private dbService: DragonBallService,
-    private cd: ChangeDetectorRef
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-  const id = Number(this.route.snapshot.paramMap.get('id'));
-  
-  this.dbService.getCharacter(id).subscribe({
-    next: (data: any) => {
-      // Mapear todos los campos esperados
-      this.character = {
-        id: data.id,
-        name: data.name || 'Sin nombre',
-        race: data.race || 'Desconocido',
-        gender: data.gender || 'Desconocido',
-        affiliation: data.affiliation || 'Desconocida',
-        ki: data.ki || '0',
-        maxKi: data.maxKi || '0',
-        description: data.description || 'Sin descripción',
-        imageUrl: data.image || 'https://via.placeholder.com/150',
-        deletedAt: data.deletedAt || null
-      };
-      this.loading = false;
-      this.cd.markForCheck();
-      console.log('Personaje seleccionado:', this.character);
-    },
-    error: (err) => {
-      console.error('Error al obtener personaje:', err);
-      this.loading = false;
-      this.cd.markForCheck();
-    },
-  });
-}
+    // Escuchar cambios en la ruta
+    this.route.paramMap.subscribe(params => {
+      const id = Number(params.get('id'));
+      if (isNaN(id)) {
+        this.error = true;
+        this.loading = false;
+        this.cdr.detectChanges();
+        return;
+      }
+      this.loadCharacter(id);
+    });
+  }
+
+  loadCharacter(id: number): void {
+    this.loading = true;
+    this.error = false;
+
+    this.dbService.getCharacter(id).subscribe({
+      next: (data) => {
+        console.log('🔵 PERSONAJE RECIBIDO:', data);
+        if (!data) {
+          this.error = true;
+          this.loading = false;
+        } else {
+          this.character = {
+            ...data,
+            imageUrl: data.image || 'https://via.placeholder.com/250'
+          };
+          this.loading = false;
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error cargando personaje:', err);
+        this.error = true;
+        this.loading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  goBack(): void {
+    this.router.navigate(['/db']);
+  }
 }

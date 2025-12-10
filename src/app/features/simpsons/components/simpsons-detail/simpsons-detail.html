@@ -1,28 +1,19 @@
 <div class="container">
 
- <!--<button (click)="volver()">← Volver a la lista</button> --> 
+  <div *ngIf="loading" class="loading">Cargando personaje...</div>
+  <div *ngIf="error" class="error">Personaje no encontrado o hubo un error al cargar.</div>
 
-  <!-- Mensaje de carga -->
-  <div *ngIf="loading" class="loading">
-    Cargando personaje...
-  </div>
-
-  <!-- Mensaje de error -->
-  <div *ngIf="error" class="error">
-    Personaje no encontrado o hubo un error al cargar.
-  </div>
-
-  <!-- Detalle del personaje -->
   <div *ngIf="!loading && character" class="character-detail">
     <h1>{{ character.name }}</h1>
-
-    <img [src]="character.portrait_path" alt="{{ character.name }}" />
+    <div class="character-image-wrapper">
+      <img [src]="character.portrait_path" alt="{{ character.name }}" class="character-image">
+    </div>
 
     <p><strong>Edad:</strong> {{ character.age ?? 'Desconocida' }}</p>
     <p><strong>Fecha de nacimiento:</strong> {{ character.birthdate ?? 'Desconocida' }}</p>
     <p><strong>Género:</strong> {{ character.gender ?? 'Desconocido' }}</p>
     <p><strong>Ocupación:</strong> {{ character.occupation ?? 'Desconocida' }}</p>
-    <p><strong>Estado:</strong> {{ character.status }}</p>
+    <p><strong>Estado:</strong> {{ character.status ?? 'Desconocido' }}</p>
 
     <div *ngIf="character.phrases?.length">
       <h3>Frases famosas:</h3>
@@ -30,5 +21,7 @@
         <li *ngFor="let phrase of character.phrases">{{ phrase }}</li>
       </ul>
     </div>
+
+    <button (click)="volver()" class="btn-back">← Volver a la lista</button>
   </div>
 </div>

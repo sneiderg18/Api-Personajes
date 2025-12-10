@@ -1,0 +1,38 @@
+.detail {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+.image-container img {
+  width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.info-container {
+  max-width: 350px;
+  background: #1c1c1c;
+  padding: 25px;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.name {
+  margin-bottom: 20px;
+  font-size: 28px;
+  text-align: center;
+}
+
+.info-container p {
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+}

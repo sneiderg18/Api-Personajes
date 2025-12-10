@@ -1,23 +1,23 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { DragonBallCharacter } from '../Models/dbmodel';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DragonBallService {
+
   private baseUrl = 'https://dragonball-api.com/api/characters';
 
   constructor(private http: HttpClient) {}
 
-  // Obtener todos los personajes
-  getCharacters(): Observable<DragonBallCharacter[]> {
-    return this.http.get<DragonBallCharacter[]>(this.baseUrl);
+  // Obtener lista completa
+  getAllCharacters(): Observable<any> {
+    return this.http.get<any>(this.baseUrl);
   }
 
-  // Obtener un solo personaje por ID
-  getCharacter(id: number): Observable<DragonBallCharacter> {
-    return this.http.get<DragonBallCharacter>(`${this.baseUrl}/${id}`);
+  // Obtener 1 personaje por ID
+  getCharacter(id: number): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/${id}`);
   }
 }

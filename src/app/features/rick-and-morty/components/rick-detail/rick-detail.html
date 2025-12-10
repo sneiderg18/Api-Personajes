@@ -1,15 +1,19 @@
-<div *ngIf="character; else loading">
-  <h2>{{ character.name }}</h2>
+<div class="detail" *ngIf="character; else loading">
+  <div class="image-container">
+    <img [src]="character.image" [alt]="character.name" />
+  </div>
 
-  <img [src]="character.image" [alt]="character.name" />
+  <div class="info-container">
+    <h2 class="name">{{ character.name }}</h2>
 
-  <p><strong>Estado:</strong> {{ character.status }}</p>
-  <p><strong>Especie:</strong> {{ character.species }}</p>
-  <p><strong>Género:</strong> {{ character.gender }}</p>
-  <p><strong>Origen:</strong> {{ character.origin?.name }}</p>
-  <p><strong>Ubicación:</strong> {{ character.location?.name }}</p>
+    <p><strong>Estado:</strong> {{ character.status }}</p>
+    <p><strong>Especie:</strong> {{ character.species }}</p>
+    <p><strong>Género:</strong> {{ character.gender }}</p>
+    <p><strong>Origen:</strong> {{ character.origin?.name }}</p>
+    <p><strong>Ubicación:</strong> {{ character.location?.name }}</p>
+  </div>
 </div>
 
 <ng-template #loading>
-  <p>Cargando personaje...</p>
+  <p class="loading">Cargando personaje...</p>
 </ng-template>

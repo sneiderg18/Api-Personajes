@@ -6,8 +6,13 @@
     Cargando personajes...
   </div>
 
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="error">
+    Ocurrió un error al cargar los personajes.
+  </div>
+
   <!-- Lista de personajes -->
-  <div class="characters" *ngIf="!loading">
+  <div class="characters" *ngIf="!loading && !error">
     <div 
       class="card" 
       *ngFor="let character of characters"
@@ -16,10 +21,8 @@
       <!-- Imagen -->
       <img [src]="character.portrait_path" alt="{{ character.name }}" />
 
-
       <!-- Nombre -->
       <h3>{{ character.name }}</h3>
-
     </div>
   </div>
 </div>

@@ -1,23 +1,36 @@
-<div *ngIf="!loading && character; else loadingTpl" class="character-detail-container">
-  <h2 class="character-detail-name">{{ character.name }}</h2>
-  
-  <div class="character-detail-image-wrapper">
-    <img [src]="character.imageUrl" alt="{{ character.name }}" class="character-detail-image" />
+<div class="detail-container" *ngIf="!loading && character; else loadingTpl">
+
+  <button class="back-btn" (click)="goBack()">⬅ Volver</button>
+
+  <div class="card">
+
+    <img [src]="character.image" class="character-img" alt="{{ character.name }}">
+
+    <h2>{{ character.name }}</h2>
+
+    <p><strong>Raza:</strong> {{ character.race }}</p>
+    <p><strong>Género:</strong> {{ character.gender }}</p>
+    <p><strong>Ki:</strong> {{ character.ki }}</p>
+    <p><strong>Max Ki:</strong> {{ character.maxKi }}</p>
+
+    <p><strong>Origen:</strong> {{ character.originPlanet?.name }}</p>
+
+    <p><strong>Descripción:</strong></p>
+    <p>{{ character.description }}</p>
+
+    <h3>Transformaciones</h3>
+    <div class="transformations">
+      <div *ngFor="let t of character.transformations" class="trans-card">
+        <img [src]="t.image" alt="{{ t.name }}">
+        <p>{{ t.name }}</p>
+        <small>Ki: {{ t.ki }}</small>
+      </div>
+    </div>
+
   </div>
 
-  <div class="character-detail-info">
-    <p class="detail-item"><strong>Race:</strong> {{ character.race || 'Unknown' }}</p>
-    <p class="detail-item"><strong>Gender:</strong> {{ character.gender || 'Unknown' }}</p>
-    <p class="detail-item"><strong>Affiliation:</strong> {{ character.affiliation || 'Unknown' }}</p>
-    <p class="detail-item"><strong>Ki:</strong> {{ character.ki || 0 }} | <strong>Max Ki:</strong> {{ character.maxKi || 0 }}</p>
-    <p class="detail-item"><strong>Description:</strong></p>
-    <p class="detail-description">{{ character.description || 'No description available' }}</p>
-    <p *ngIf="character.deletedAt" class="detail-item"><strong>Estado:</strong> Inactivo</p>
-  </div>
-
-  <a routerLink="/db" class="btn-dragon">← Volver a la lista</a>
 </div>
 
 <ng-template #loadingTpl>
-  <p class="loading-text">Cargando personaje...</p>
+  <p class="loading">Cargando personaje...</p>
 </ng-template>

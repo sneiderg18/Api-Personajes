@@ -11,7 +11,7 @@ import { SimpsonCharacter } from '../../Models/simpsonsmodel';
   templateUrl: './simpsons-detail.html',
   styleUrls: ['./simpsons-detail.scss']
 })
-export class SimpsonsDetail implements OnInit {
+export class SimpsonsDetailComponent implements OnInit {
 
   character: SimpsonCharacter | null = null;
   loading = true;
@@ -38,24 +38,12 @@ export class SimpsonsDetail implements OnInit {
     this.loading = true;
     this.error = false;
 
-    this.simpsonsService.getCharacters().subscribe({
-      next: (data: any) => {
-        // Buscar el personaje por id
-        const c = (data.results || []).find((ch: any) => ch.id === id);
-
-        if (!c) {
-          this.error = true;
-          this.loading = false;
-          this._cdr.detectChanges();
-          return;
-        }
-
-        // Mapear la URL completa de la imagen
+    this.simpsonsService.getCharacterById(id).subscribe({
+      next: (c) => {
         this.character = {
           ...c,
-          portrait_path: 'https://thesimpsonsapi.com' + c.portrait_path
+          portrait_path: 'https://cdn.thesimpsonsapi.com/500' + c.portrait_path
         };
-
         this.loading = false;
         this._cdr.detectChanges();
       },

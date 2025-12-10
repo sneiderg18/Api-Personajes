@@ -1,12 +1,13 @@
 /* Contenedor principal */
 .character-detail-container {
-  max-width: 600px;
+  max-width: 700px;
   margin: 2rem auto;
-  background: linear-gradient(145deg, #ffcc00, #ff6600);
-  border: 2px solid #fff200;
-  border-radius: 15px;
-  box-shadow: 0 0 20px #ffcc00, 0 0 40px #ff3300;
-  padding: 1.5rem;
+  background: linear-gradient(145deg, #ffb400, #ff6a00);
+  border: 2px solid #ffd900;
+  border-radius: 18px;
+  box-shadow: 0 0 15px rgba(255, 166, 0, 0.6), 
+              0 0 25px rgba(255, 102, 0, 0.4);
+  padding: 2rem;
   color: #fff;
   font-family: 'Impact', 'Arial Black', sans-serif;
 }
@@ -14,78 +15,85 @@
 /* Nombre del personaje */
 .character-detail-name {
   text-align: center;
-  color: #ffcc00;
-  text-shadow: 3px 3px 8px #ff0000;
-  margin-bottom: 1rem;
-  font-size: 2.5rem;
+  color: #fff200;
+  text-shadow: 3px 3px 8px #c70000;
+  margin-bottom: 1.5rem;
+  font-size: 2.7rem;
+  letter-spacing: 1px;
 }
 
 /* Contenedor de la imagen */
 .character-detail-image-wrapper {
   display: flex;
   justify-content: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Imagen del personaje */
 .character-detail-image {
-  width: 250px;
-  height: 250px;
+  width: 260px;
+  height: 260px;
   object-fit: cover;
-  border-radius: 15px;
-  border: 2px solid #fff200;
-  box-shadow: 0 0 10px #ffcc00, 0 0 20px #ff3300;
+  border-radius: 20px;
+  border: 3px solid #ffe600;
+  box-shadow: 0 0 12px #ffcc00, 0 0 25px #ff6a00;
 }
 
 /* Contenedor de información */
 .character-detail-info {
   margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
 }
 
 /* Cada línea de detalle */
 .detail-item {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   margin: 0.5rem 0;
-  color: #fff200;
-  text-shadow: 1px 1px 3px #ff0000;
+  color: #ffe600;
+  text-shadow: 1px 1px 4px #c50000;
 }
 
 /* Descripción larga */
 .detail-description {
-  font-size: 1rem;
-  margin: 0.5rem 0 1rem 0;
+  font-size: 1.05rem;
+  margin: 0.6rem 0 1.2rem 0;
   color: #ffffff;
-  line-height: 1.5;
-  text-shadow: 1px 1px 2px #ff0000;
+  line-height: 1.6;
+  text-shadow: 1px 1px 3px #850000;
 }
 
 /* Botón estilo Dragon Ball */
 .btn-dragon {
-  display: inline-block;
-  background: #ffcc00;
+  display: block;
+  width: fit-content;
+  background: #ffe600;
   color: #000;
-  border: 2px solid #ff3300;
-  border-radius: 10px;
-  padding: 0.7rem 1.5rem;
+  border: 2px solid #ff5100;
+  border-radius: 12px;
+  padding: 0.8rem 1.8rem;
   font-weight: bold;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.3s;
-  text-align: center;
-  margin: 1rem auto 0 auto;
+  transition: all 0.25s ease-in-out;
+  margin: 1.5rem auto 0 auto;
+  box-shadow: 0 0 10px #ffb400;
 }
 
 .btn-dragon:hover {
-  background: #ff6600;
+  background: #ff6a00;
   color: #fff;
-  box-shadow: 0 0 15px #ffcc00, 0 0 30px #ff3300;
+  box-shadow: 0 0 18px #ffdd00, 0 0 35px #ff6a00;
+  transform: translateY(-2px);
 }
 
 /* Texto de carga */
 .loading-text {
   text-align: center;
-  color: #ffcc00;
-  text-shadow: 2px 2px 5px #ff0000;
+  color: #ffe600;
+  text-shadow: 2px 2px 5px #c70000;
   margin: 2rem 0;
+  font-size: 1.3rem;
   font-weight: bold;
 }

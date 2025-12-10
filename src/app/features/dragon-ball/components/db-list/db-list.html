@@ -3,12 +3,11 @@
 <div *ngIf="!loading && characters.length > 0; else loadingTpl" class="character-list">
   <div *ngFor="let character of characters" class="character-card">
     <a [routerLink]="['/db', character.id]" class="character-link">
-      
-      <!-- Contenedor para la imagen -->
+
       <div class="character-image-wrapper">
         <img [src]="character.imageUrl" alt="{{ character.name }}" />
       </div>
-      
+
       <h3 class="character-name">{{ character.name }}</h3>
     </a>
   </div>

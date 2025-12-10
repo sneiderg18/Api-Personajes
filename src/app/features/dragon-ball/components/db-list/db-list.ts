@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DragonBallService } from '../../services/dragon-ball';
-import { DragonBallCharacter } from '../../Models/dbmodel';
 
 @Component({
   selector: 'app-db-list',
@@ -13,7 +12,7 @@ import { DragonBallCharacter } from '../../Models/dbmodel';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DbList implements OnInit {
-  characters: DragonBallCharacter[] = [];
+  characters: any[] = [];
   loading = true;
 
   constructor(
@@ -22,16 +21,14 @@ export class DbList implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.dbService.getCharacters().subscribe({
+    this.dbService.getAllCharacters().subscribe({
       next: (data: any) => {
-        // Tomar el array dentro de "items"
         this.characters = data.items.map((c: any) => ({
           ...c,
           imageUrl: c.image || 'https://via.placeholder.com/50'
         }));
         this.loading = false;
         this.cd.markForCheck();
-        console.log('Lista de personajes:', this.characters);
       },
       error: (err) => {
         console.error('Error al obtener personajes:', err);
