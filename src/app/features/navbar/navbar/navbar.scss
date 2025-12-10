@@ -1,21 +1,36 @@
-.navbar {
-  background-color: #111;
-  color: white;
+.navbar ul {
   display: flex;
-  gap: 20px;
-  padding: 15px;
-  cursor: pointer;
+  justify-content: center;
+  gap: 30px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 18px;
+  font-family: 'Arial', sans-serif;
 }
 
 .navbar li {
-  list-style: none;
+  cursor: pointer;
 }
 
+/* Estilos individuales */
+.navbar li.rick {
+  color: #ff4500;        /* rojo-anaranjado */
+  font-weight: bold;
+}
+
+.navbar li.db {
+  color: #1e90ff;        /* azul */
+  font-style: italic;
+}
+
+.navbar li.simpsons {
+  color: #fdd835;        /* amarillo */
+  text-transform: uppercase;
+}
+
+/* Hover y active generales */
 .navbar li:hover,
 .navbar li.active {
-  color: #00f;
-}
-
-.api-container {
-  padding: 20px;
+  color: #00f;           /* azul para todos al pasar o estar activos */
 }
